@@ -73,27 +73,27 @@ export default function Review() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Review & Validate</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Review & Validate</h1>
+          <p className="text-muted-foreground mt-1 text-sm md:text-base">
             Verify AI-extracted data and approve for processing
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon" disabled={currentDoc === 0}>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <Button variant="outline" size="icon" disabled={currentDoc === 0} className="h-9 w-9">
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <span className="text-sm font-medium px-3">
+          <span className="text-sm font-medium px-2 md:px-3 whitespace-nowrap">
             {currentDoc + 1} / {documents.length}
           </span>
-          <Button variant="outline" size="icon" disabled={currentDoc === documents.length - 1}>
+          <Button variant="outline" size="icon" disabled={currentDoc === documents.length - 1} className="h-9 w-9">
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-3">
         {/* Document Viewer Placeholder */}
         <Card className="lg:col-span-2">
           <CardHeader>

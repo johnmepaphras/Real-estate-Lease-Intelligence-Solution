@@ -86,16 +86,17 @@ export default function Dashboard() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Dashboard</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">Dashboard</h1>
+          <p className="text-muted-foreground mt-1 text-sm md:text-base">
             Welcome back! Here's an overview of your lease portfolio.
           </p>
         </div>
-        <Button onClick={() => navigate("/upload")} className="gap-2 shadow-accent">
+        <Button onClick={() => navigate("/upload")} className="gap-2 shadow-accent w-full sm:w-auto">
           <Upload className="h-4 w-4" />
-          Upload Documents
+          <span className="hidden sm:inline">Upload Documents</span>
+          <span className="sm:hidden">Upload</span>
         </Button>
       </div>
 
@@ -127,47 +128,48 @@ export default function Dashboard() {
       </div>
 
       {/* Main Content Grid */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-3">
         {/* Recent Documents */}
         <Card className="lg:col-span-2 border-border/50">
           <CardHeader>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <CardTitle>Recent Documents</CardTitle>
-                <CardDescription>Latest lease documents being processed</CardDescription>
+                <CardTitle className="text-base md:text-lg">Recent Documents</CardTitle>
+                <CardDescription className="text-xs md:text-sm">Latest lease documents being processed</CardDescription>
               </div>
-              <Button variant="ghost" size="sm" onClick={() => navigate("/documents")}>
+              <Button variant="ghost" size="sm" onClick={() => navigate("/documents")} className="w-full sm:w-auto">
                 View All
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </div>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
+            <div className="space-y-3">
               {recentDocuments.map((doc, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-4 rounded-lg border border-border/50 p-4 hover:bg-muted/50 transition-colors"
+                  className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-lg border border-border/50 p-3 md:p-4 hover:bg-muted/50 transition-colors"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                     <FileText className="h-5 w-5 text-primary" />
                   </div>
-                  <div className="flex-1 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium">{doc.name}</p>
+                  <div className="flex-1 space-y-2 min-w-0">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <p className="text-sm font-medium truncate">{doc.name}</p>
                       <Badge 
                         variant={
                           doc.status === "Completed" ? "default" : 
                           doc.status === "Review" ? "secondary" : 
                           "outline"
                         }
+                        className="w-fit"
                       >
                         {doc.status}
                       </Badge>
                     </div>
                     <div className="flex items-center gap-3">
                       <Progress value={doc.progress} className="h-1.5 flex-1" />
-                      <span className="text-xs text-muted-foreground">{doc.progress}%</span>
+                      <span className="text-xs text-muted-foreground whitespace-nowrap">{doc.progress}%</span>
                     </div>
                     <p className="text-xs text-muted-foreground">{doc.date}</p>
                   </div>
@@ -226,11 +228,11 @@ export default function Dashboard() {
       {/* Quick Actions */}
       <Card className="border-border/50 bg-gradient-subtle">
         <CardHeader>
-          <CardTitle>Quick Actions</CardTitle>
-          <CardDescription>Common tasks and workflows</CardDescription>
+          <CardTitle className="text-base md:text-lg">Quick Actions</CardTitle>
+          <CardDescription className="text-xs md:text-sm">Common tasks and workflows</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <Button 
               variant="outline" 
               className="justify-start gap-3 h-auto py-4"
