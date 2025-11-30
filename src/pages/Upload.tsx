@@ -57,18 +57,18 @@ export default function Upload() {
   return (
     <div className="space-y-6 animate-fade-in">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Upload Documents</h1>
-        <p className="text-muted-foreground mt-1">
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Upload Documents</h1>
+        <p className="text-muted-foreground mt-1 text-sm md:text-base">
           Upload lease agreements for AI-powered extraction and analysis
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-3">
         {/* Upload Area */}
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Document Upload</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-base md:text-lg">Document Upload</CardTitle>
+            <CardDescription className="text-xs md:text-sm">
               Supported formats: PDF, DOCX, DOC, images (JPG, PNG). Max 20MB per file.
             </CardDescription>
           </CardHeader>
@@ -76,7 +76,7 @@ export default function Upload() {
             <div className="space-y-6">
               <label
                 htmlFor="file-upload"
-                className="group relative flex min-h-[300px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-border transition-all hover:border-accent hover:bg-accent/5"
+                className="group relative flex min-h-[250px] md:min-h-[300px] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-border transition-all hover:border-accent hover:bg-accent/5"
               >
                 <input
                   id="file-upload"
@@ -86,13 +86,13 @@ export default function Upload() {
                   onChange={handleFileSelect}
                   className="sr-only"
                 />
-                <div className="flex flex-col items-center gap-4 text-center">
-                  <div className="rounded-full bg-accent/10 p-4 group-hover:bg-accent/20 transition-colors">
-                    <UploadIcon className="h-10 w-10 text-accent" />
+                <div className="flex flex-col items-center gap-3 md:gap-4 text-center px-4">
+                  <div className="rounded-full bg-accent/10 p-3 md:p-4 group-hover:bg-accent/20 transition-colors">
+                    <UploadIcon className="h-8 w-8 md:h-10 md:w-10 text-accent" />
                   </div>
                   <div>
-                    <p className="text-lg font-semibold">Drop files here or click to browse</p>
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="text-base md:text-lg font-semibold">Drop files here or click to browse</p>
+                    <p className="text-xs md:text-sm text-muted-foreground mt-1">
                       Upload single or multiple lease documents
                     </p>
                   </div>

@@ -207,53 +207,59 @@ export default function ProcessJourney() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Processing Journey</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Processing Journey</h1>
+          <p className="text-muted-foreground mt-1 text-sm md:text-base">
             Live view of document processing pipeline
           </p>
         </div>
-        <Button onClick={simulateProcessing} className="gap-2">
+        <Button onClick={simulateProcessing} className="gap-2 w-full sm:w-auto">
           <Play className="h-4 w-4" />
-          Simulate Processing
+          Simulate
         </Button>
       </div>
 
       {/* Document Info Card */}
       <Card className="border-accent/50 bg-gradient-subtle">
-        <CardContent className="pt-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10">
-                <FileText className="h-7 w-7 text-primary" />
+        <CardContent className="pt-4 md:pt-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-center gap-3 md:gap-4 min-w-0">
+              <div className="flex h-12 w-12 md:h-14 md:w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                <FileText className="h-6 w-6 md:h-7 md:w-7 text-primary" />
               </div>
-              <div>
-                <h3 className="font-semibold text-lg">{MOCK_DOCUMENT.name}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {MOCK_DOCUMENT.size} • {MOCK_DOCUMENT.pages} pages • Uploaded: {MOCK_DOCUMENT.uploadTime}
+              <div className="min-w-0 flex-1">
+                <h3 className="font-semibold text-base md:text-lg truncate">{MOCK_DOCUMENT.name}</h3>
+                <p className="text-xs md:text-sm text-muted-foreground">
+                  {MOCK_DOCUMENT.size} • {MOCK_DOCUMENT.pages} pages
+                </p>
+                <p className="text-xs text-muted-foreground md:hidden">
+                  Uploaded: {MOCK_DOCUMENT.uploadTime.split(' ')[0]}
+                </p>
+                <p className="text-xs text-muted-foreground hidden md:block">
+                  Uploaded: {MOCK_DOCUMENT.uploadTime}
                 </p>
               </div>
             </div>
-            <div className="text-right">
-              <Badge variant="outline" className="gap-1 mb-2">
+            <div className="flex items-center gap-3 md:block md:text-right">
+              <Badge variant="outline" className="gap-1 md:mb-2">
                 <Activity className="h-3 w-3 animate-pulse" />
                 Stage 4 of 7
               </Badge>
-              <Progress value={57} className="w-40 h-2" />
+              <Progress value={57} className="w-full md:w-40 h-2" />
             </div>
           </div>
         </CardContent>
       </Card>
 
       {/* Processing Pipeline */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 md:gap-6 lg:grid-cols-3">
         {/* Stage List */}
         <div className="lg:col-span-1">
           <Card>
             <CardHeader>
-              <CardTitle>Processing Stages</CardTitle>
-              <CardDescription>Click to view details</CardDescription>
+              <CardTitle className="text-base md:text-lg">Processing Stages</CardTitle>
+              <CardDescription className="text-xs md:text-sm">Click to view details</CardDescription>
             </CardHeader>
             <CardContent className="space-y-2">
               {PROCESSING_STAGES.map((stage, index) => (
@@ -303,7 +309,7 @@ export default function ProcessJourney() {
         </div>
 
         {/* Stage Details */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 space-y-4 md:space-y-6">
           <Card>
             <CardHeader>
               <div className="flex items-center justify-between">
@@ -491,22 +497,22 @@ export default function ProcessJourney() {
             <CardHeader>
               <div className="flex items-center gap-2">
                 <Zap className="h-5 w-5" />
-                <CardTitle className="text-white">Processing Timeline</CardTitle>
+                <CardTitle className="text-white text-base md:text-lg">Processing Timeline</CardTitle>
               </div>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-3 gap-3 md:gap-4">
                 <div>
-                  <p className="text-sm text-white/80">Total Time</p>
-                  <p className="text-2xl font-bold text-white mt-1">3m 46s</p>
+                  <p className="text-xs md:text-sm text-white/80">Total Time</p>
+                  <p className="text-xl md:text-2xl font-bold text-white mt-1">3m 46s</p>
                 </div>
                 <div>
-                  <p className="text-sm text-white/80">Automated</p>
-                  <p className="text-2xl font-bold text-white mt-1">92%</p>
+                  <p className="text-xs md:text-sm text-white/80">Automated</p>
+                  <p className="text-xl md:text-2xl font-bold text-white mt-1">92%</p>
                 </div>
                 <div>
-                  <p className="text-sm text-white/80">Est. Complete</p>
-                  <p className="text-2xl font-bold text-white mt-1">5m 12s</p>
+                  <p className="text-xs md:text-sm text-white/80">Est. Complete</p>
+                  <p className="text-xl md:text-2xl font-bold text-white mt-1">5m 12s</p>
                 </div>
               </div>
             </CardContent>

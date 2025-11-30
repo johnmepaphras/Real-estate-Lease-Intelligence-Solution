@@ -56,17 +56,15 @@ export default function Integrations() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Integrations</h1>
-          <p className="text-muted-foreground mt-1">
-            Connect Revolv AI with your lease administration systems
-          </p>
-        </div>
+      <div>
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Integrations</h1>
+        <p className="text-muted-foreground mt-1 text-sm md:text-base">
+          Connect Revolv AI with your lease administration systems
+        </p>
       </div>
 
       {/* Integration Cards */}
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {integrations.map((integration, index) => (
           <Card 
             key={integration.name}

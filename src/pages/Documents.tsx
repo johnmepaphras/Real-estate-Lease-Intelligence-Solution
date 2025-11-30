@@ -105,14 +105,14 @@ export default function Documents() {
 
   return (
     <div className="space-y-6 animate-fade-in">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Documents</h1>
-          <p className="text-muted-foreground mt-1">
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Documents</h1>
+          <p className="text-muted-foreground mt-1 text-sm md:text-base">
             Manage and review all lease documents
           </p>
         </div>
-        <Button className="gap-2">
+        <Button className="gap-2 w-full sm:w-auto">
           <Filter className="h-4 w-4" />
           Filters
         </Button>
@@ -138,13 +138,14 @@ export default function Documents() {
       {/* Documents Table */}
       <Card>
         <CardHeader>
-          <CardTitle>All Documents</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-base md:text-lg">All Documents</CardTitle>
+          <CardDescription className="text-xs md:text-sm">
             {documents.length} total documents
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <Table>
+        <CardContent className="overflow-x-auto -mx-6 sm:mx-0">
+          <div className="min-w-[800px]">
+            <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Document</TableHead>
@@ -232,6 +233,7 @@ export default function Documents() {
               ))}
             </TableBody>
           </Table>
+          </div>
         </CardContent>
       </Card>
     </div>
