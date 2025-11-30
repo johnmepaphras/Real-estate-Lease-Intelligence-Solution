@@ -11,7 +11,8 @@ import {
   ArrowRight,
   Zap,
   Database,
-  Activity
+  Activity,
+  GitBranch
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useNavigate } from "react-router-dom";
@@ -255,12 +256,12 @@ export default function Dashboard() {
             <Button 
               variant="outline" 
               className="justify-start gap-3 h-auto py-4"
-              onClick={() => navigate("/analytics")}
+              onClick={() => navigate("/process-journey")}
             >
-              <Database className="h-5 w-5" />
+              <GitBranch className="h-5 w-5" />
               <div className="text-left">
-                <p className="font-medium">Export Data</p>
-                <p className="text-xs text-muted-foreground">Generate reports</p>
+                <p className="font-medium">View Journey</p>
+                <p className="text-xs text-muted-foreground">Processing pipeline</p>
               </div>
             </Button>
           </div>
