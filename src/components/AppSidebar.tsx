@@ -54,26 +54,36 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar className={collapsed ? "w-16" : "w-64"} collapsible="icon">
-      <SidebarHeader className="border-b border-sidebar-border px-4 py-6">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-                <img
-                  src="/slikklogo.svg"
-                  alt="Slikk Logo"
-                  className="h-8"
-                />
-          {/* <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-accent">
-            <Zap className="h-6 w-6 text-white" />
-          </div> */}
-          {!collapsed && (
-            <div>
-              <h2 className="text-lg font-bold text-sidebar-foreground">Revolv AI</h2>
-              <p className="text-xs text-sidebar-foreground/60">Lease Intelligence</p>
-            </div>
-          )}
+<Sidebar className={collapsed ? "w-16" : "w-64"} collapsible="icon">
+  <SidebarHeader className="border-b border-sidebar-border px-4 py-6">
+    <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
+        <img
+          src="/slikklogo.svg"
+          alt="Slikk Logo"
+          className="h-8"
+        />
+
+        {/* Optional Icon Block
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-accent">
+          <Zap className="h-6 w-6 text-white" />
         </div>
-      </SidebarHeader>
+        */}
+
+        {!collapsed && (
+          <div>
+            <h2 className="text-lg font-bold text-sidebar-foreground">
+              Revolv AI
+            </h2>
+            <p className="text-xs text-sidebar-foreground/60">
+              Lease Intelligence
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  </SidebarHeader>
+
 
       <SidebarContent>
         <SidebarGroup>
