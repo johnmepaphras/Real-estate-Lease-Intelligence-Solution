@@ -100,7 +100,7 @@ export default function Demo() {
         <div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
             <Sparkles className="h-6 w-6 md:h-8 md:w-8 text-accent" />
-            Live Demo
+            Revolv AI
           </h1>
           <p className="text-muted-foreground mt-1 text-sm md:text-base">
             Experience the AI-powered lease abstraction journey

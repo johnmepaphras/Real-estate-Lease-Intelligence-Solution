@@ -28,7 +28,7 @@ import {
 
 const mainItems = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
-  { title: "Live Demo", url: "/demo", icon: Play },
+  { title: "Revolv AI", url: "/demo", icon: Play },
   { title: "Upload Documents", url: "/upload", icon: Upload },
   { title: "Documents", url: "/documents", icon: FileText },
   { title: "Processing Journey", url: "/process-journey", icon: GitBranch },
