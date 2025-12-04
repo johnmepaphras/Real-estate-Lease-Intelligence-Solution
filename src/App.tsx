@@ -12,8 +12,8 @@ import Analytics from "./pages/Analytics";
 import Integrations from "./pages/Integrations";
 import Settings from "./pages/Settings";
 import ProcessJourney from "./pages/ProcessJourney";
+import Demo from "./pages/Demo";
 import NotFound from "./pages/NotFound";
-
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -30,6 +30,7 @@ const App = () => (
           <Route path="/analytics" element={<Layout><Analytics /></Layout>} />
           <Route path="/integrations" element={<Layout><Integrations /></Layout>} />
           <Route path="/process-journey" element={<Layout><ProcessJourney /></Layout>} />
+          <Route path="/demo" element={<Layout><Demo /></Layout>} />
           <Route path="/settings" element={<Layout><Settings /></Layout>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

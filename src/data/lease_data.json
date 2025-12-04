@@ -1,0 +1,111 @@
+{
+  "primary_documents_abstracted": "This abstraction summarizes the Lease Agreement dated February 15, 2024 between 4660 Sweetwater Professional Centre Partners LP as Landlord and ABC Corporation as Tenant, including all terms related to premises, rent schedule, operating expenses, and included Exhibits (A–G).",
+  "uploaded_primary_documents_details": "One primary document was provided, being the Lease Agreement executed on February 15, 2024 titled “Lease Agreement between 4660 Sweetwater Professional Centre Partners LP and ABC Corporation.”",
+  "uploaded_lease_documents": "None provided such as Estoppels, SNDAs, BOMA Certificates.",
+  "uploaded_other_materials": "No correspondence, emails, or internal data were uploaded.",
+  "lease_id": "Not provided by Client; suggest assigning a unique internal ID.",
+  "lease_status": "Active based on the Commencement Date no later than May 1, 2024.",
+  "owner_type": "Leased",
+  "record_type": "Payable Lease",
+  "master_lease_indicator": false,
+  "organization": "ABC Corporation",
+  "abstracting_notes": "Lease delivered AS IS; Tenant Improvements allowance of $43,360 with strict reimbursement requirements; several sections intentionally deleted; renewal term determination includes fair market rent appraisal procedure.",
+  "street_address": "4660 Sweetwater Boulevard",
+  "suite_or_floor": "Suite 110",
+  "city": "Sugar Land",
+  "state_or_province": "Texas",
+  "country": "USA",
+  "landlord_name": "4660 Sweetwater Professional Centre Partners LP",
+  "tenant_name": "ABC Corporation",
+  "broker_details": "Colliers International referenced as Tenant’s broker.",
+  "guarantor_details": "No guarantor named.",
+  "execution_date": "2024-02-15",
+  "lease_commencement_date": "Earlier of (i) Tenant possession, (ii) substantial completion of Tenant Improvements, or (iii) 2024-05-01",
+  "rent_commencement_date": "Same as Commencement Date",
+  "lease_expiration_date": "60 months after Commencement Date",
+  "initial_term_months": 60,
+  "base_rent_schedule": [
+    {
+      "start_date": null,
+      "end_date": null,
+      "amount": 9394.67,
+      "frequency": "Monthly",
+      "notes": "Months 1–20"
+    },
+    {
+      "start_date": null,
+      "end_date": null,
+      "amount": 10117.33,
+      "frequency": "Monthly",
+      "notes": "Months 21–40"
+    },
+    {
+      "start_date": null,
+      "end_date": null,
+      "amount": 10840.0,
+      "frequency": "Monthly",
+      "notes": "Months 41–60"
+    }
+  ],
+  "security_deposit_amount": "None",
+  "security_deposit_details": "Not applicable",
+  "other_recurring_charges": [
+    {
+      "charge_type": "Operating Expense Reimbursements",
+      "amount": "Tenant’s proportionate share of excess Operating Expenses",
+      "frequency": "Monthly/Annual Reconciliation",
+      "payee": "Landlord",
+      "comments": "Tenant pays 12.59% of excess Operating Expenses above 2024 Base Year."
+    },
+    {
+      "charge_type": "Above-standard cleaning",
+      "amount": "As charged",
+      "frequency": "As incurred",
+      "payee": "Landlord",
+      "comments": "Possible charges for above-standard cleaning services."
+    }
+  ],
+  "expense_stop_or_base_year": "Base Year 2024 for Operating Expenses.",
+  "operating_expense_details": "Tenant pays 12.59% of Operating Expenses above Base Year 2024; reconciled annually; Landlord may estimate monthly charges.",
+  "percentage_rent_breakpoint_amount": null,
+  "percentage_rent_breakpoint_type": null,
+  "percentage_rent_lease_year_details": null,
+  "percentage_rent_payment_timeframe": null,
+  "percentage_rent_rate": null,
+  "renewal_option_details": "Two renewal terms of five years each; Tenant must provide notice 9–12 months before expiration; rent at Fair Market Value Rate; appraisal process defined; options not assignable except to related entity transferee.",
+  "termination_option_details": "Landlord may terminate after casualty or Tenant default; Tenant may terminate if restoration exceeds allowed timeframe; no general early termination right for Tenant.",
+  "rofo_rofr_details": null,
+  "permitted_use": "Operation of a bank offering commercial and retail lending, checking, and savings deposit products.",
+  "assignment_sublet_details": "Tenant requires Landlord’s consent for any assignment or sublet; Landlord may terminate upon notice of proposed transfer; proceeds payable to Landlord unless otherwise agreed.",
+  "default_and_cure_periods": "Monetary default: immediate upon nonpayment. Non-monetary default: 30 days’ notice to cure. Bankruptcy triggers automatic default.",
+  "estoppel_snda_details": "Tenant must sign estoppels within 10 days; lease is subordinated to future Security Documents; Tenant must notify lenders of Landlord defaults.",
+  "ll_right_to_enter": "Landlord may enter at reasonable times for inspections, repairs, showing the space, or emergencies.",
+  "ll_right_to_relocate": null,
+  "surrender_restoration_terms": "Tenant must surrender broom-clean, repair damage caused by removal of property, remove liens; improvements become Landlord’s property unless required to be removed.",
+  "responsibility_matrix": [
+    {
+      "item": "Structural components, exterior, common areas",
+      "responsibility": "LL"
+    },
+    {
+      "item": "Premises interior maintenance",
+      "responsibility": "T"
+    },
+    {
+      "item": "Tenant Improvements",
+      "responsibility": "T"
+    },
+    {
+      "item": "Compliance with laws applicable to Tenant’s use",
+      "responsibility": "T"
+    },
+    {
+      "item": "HVAC within Premises (Johnson Controls required)",
+      "responsibility": "T"
+    },
+    {
+      "item": "Repairs through Landlord-approved contractors",
+      "responsibility": "T"
+    }
+  ]
+}
