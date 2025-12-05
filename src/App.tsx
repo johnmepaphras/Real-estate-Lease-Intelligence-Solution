@@ -14,6 +14,7 @@ import Settings from "./pages/Settings";
 import ProcessJourney from "./pages/ProcessJourney";
 import Demo from "./pages/Demo";
 import AuditLogs from "./pages/AuditLogs";
+import ApiAuditLogs from "./pages/ApiAuditLogs";
 import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/process-journey" element={<Layout><ProcessJourney /></Layout>} />
           <Route path="/demo" element={<Layout><Demo /></Layout>} />
           <Route path="/audit-logs" element={<Layout><AuditLogs /></Layout>} />
+          <Route path="/api-logs" element={<Layout><ApiAuditLogs /></Layout>} />
           <Route path="/settings" element={<Layout><Settings /></Layout>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
