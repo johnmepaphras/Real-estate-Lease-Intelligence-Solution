@@ -7,7 +7,8 @@ import {
   Settings,
   Zap,
   GitBranch,
-  Play
+  Play,
+  History
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -37,6 +38,7 @@ const mainItems = [
 
 const analyticsItems = [
   { title: "Analytics", url: "/analytics", icon: BarChart3 },
+  { title: "Audit Logs", url: "/audit-logs", icon: History },
   { title: "Integrations", url: "/integrations", icon: Zap },
 ];
 
