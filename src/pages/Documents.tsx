@@ -135,17 +135,16 @@ export default function Documents() {
         </Card>
       </div>
 
-      {/* Documents Table */}
-      <Card>
+      {/* Documents Table - Desktop */}
+      <Card className="hidden md:block">
         <CardHeader>
-          <CardTitle className="text-base md:text-lg">All Documents</CardTitle>
-          <CardDescription className="text-xs md:text-sm">
+          <CardTitle className="text-lg">All Documents</CardTitle>
+          <CardDescription className="text-sm">
             {documents.length} total documents
           </CardDescription>
         </CardHeader>
-        <CardContent className="overflow-x-auto -mx-6 sm:mx-0">
-          <div className="min-w-[800px]">
-            <Table>
+        <CardContent>
+          <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Document</TableHead>
@@ -233,9 +232,93 @@ export default function Documents() {
               ))}
             </TableBody>
           </Table>
-          </div>
         </CardContent>
       </Card>
+
+      {/* Documents Cards - Mobile */}
+      <div className="md:hidden space-y-4">
+        <div className="flex items-center justify-between">
+          <p className="text-sm text-muted-foreground">{documents.length} total documents</p>
+        </div>
+        {documents.map((doc) => (
+          <Card key={doc.id} className="overflow-hidden">
+            <CardContent className="p-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                    <File className="h-5 w-5 text-primary" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-medium text-sm truncate">{doc.name}</p>
+                    <p className="text-xs text-muted-foreground">{doc.id}</p>
+                  </div>
+                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="shrink-0">
+                      <MoreVertical className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem>
+                      <Eye className="mr-2 h-4 w-4" />
+                      View Details
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                      <Download className="mr-2 h-4 w-4" />
+                      Download
+                    </DropdownMenuItem>
+                    <DropdownMenuItem className="text-destructive">
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      Delete
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">Tenant</p>
+                  <div className="flex items-center gap-1.5">
+                    <Building2 className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span className="truncate">{doc.tenant}</span>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">Property</p>
+                  <span className="truncate">{doc.property}</span>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">Monthly Rent</p>
+                  <div className="flex items-center gap-1.5">
+                    <DollarSign className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span className="font-medium">{doc.monthlyRent}</span>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground mb-1">Area</p>
+                  <span>{doc.rentableArea}</span>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+                <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                  <Calendar className="h-3.5 w-3.5" />
+                  <span>{doc.commencementDate} - {doc.expiryDate}</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge variant={getStatusColor(doc.status)} className="text-xs">
+                    {doc.status}
+                  </Badge>
+                  <span className={`text-xs font-semibold ${getConfidenceColor(doc.confidence)}`}>
+                    {doc.confidence}%
+                  </span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }
