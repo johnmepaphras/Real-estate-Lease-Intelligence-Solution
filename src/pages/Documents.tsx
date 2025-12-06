@@ -135,27 +135,27 @@ export default function Documents() {
         </Card>
       </div>
 
-      {/* Documents Table - Desktop */}
-      <Card className="hidden md:block">
+      {/* Documents Table - Desktop/Tablet */}
+      <Card className="hidden lg:block">
         <CardHeader>
           <CardTitle className="text-lg">All Documents</CardTitle>
           <CardDescription className="text-sm">
             {documents.length} total documents
           </CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Document</TableHead>
-                <TableHead>Tenant</TableHead>
-                <TableHead>Property</TableHead>
-                <TableHead>Area</TableHead>
-                <TableHead>Monthly Rent</TableHead>
-                <TableHead>Term</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Confidence</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
+                <TableHead className="min-w-[200px]">Document</TableHead>
+                <TableHead className="min-w-[140px]">Tenant</TableHead>
+                <TableHead className="min-w-[120px]">Property</TableHead>
+                <TableHead className="min-w-[80px]">Area</TableHead>
+                <TableHead className="min-w-[100px]">Monthly Rent</TableHead>
+                <TableHead className="min-w-[140px]">Term</TableHead>
+                <TableHead className="min-w-[80px]">Status</TableHead>
+                <TableHead className="min-w-[80px]">Confidence</TableHead>
+                <TableHead className="text-right min-w-[60px]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -163,33 +163,33 @@ export default function Documents() {
                 <TableRow key={doc.id} className="hover:bg-muted/50">
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                         <File className="h-5 w-5 text-primary" />
                       </div>
-                      <div>
-                        <p className="font-medium text-sm">{doc.name}</p>
+                      <div className="min-w-0">
+                        <p className="font-medium text-sm truncate max-w-[180px]">{doc.name}</p>
                         <p className="text-xs text-muted-foreground">{doc.id}</p>
                       </div>
                     </div>
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Building2 className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm">{doc.tenant}</span>
+                      <Building2 className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      <span className="text-sm truncate">{doc.tenant}</span>
                     </div>
                   </TableCell>
                   <TableCell className="text-sm">{doc.property}</TableCell>
-                  <TableCell className="text-sm">{doc.rentableArea}</TableCell>
+                  <TableCell className="text-sm whitespace-nowrap">{doc.rentableArea}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <DollarSign className="h-4 w-4 text-muted-foreground" />
-                      <span className="text-sm font-medium">{doc.monthlyRent}</span>
+                      <DollarSign className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      <span className="text-sm font-medium whitespace-nowrap">{doc.monthlyRent}</span>
                     </div>
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4 text-muted-foreground" />
-                      <div className="text-sm">
+                      <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      <div className="text-sm whitespace-nowrap">
                         <p>{doc.commencementDate}</p>
                         <p className="text-xs text-muted-foreground">{doc.expiryDate}</p>
                       </div>
@@ -235,8 +235,8 @@ export default function Documents() {
         </CardContent>
       </Card>
 
-      {/* Documents Cards - Mobile */}
-      <div className="md:hidden space-y-4">
+      {/* Documents Cards - Mobile/Tablet */}
+      <div className="lg:hidden space-y-4">
         <div className="flex items-center justify-between">
           <p className="text-sm text-muted-foreground">{documents.length} total documents</p>
         </div>
